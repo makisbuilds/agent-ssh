@@ -11,7 +11,7 @@ service.restart                   → denied
 load after revocation             → denied
 ```
 
-The broker owns the SSH login. Run the agent in an isolated environment where the socket is its only route to the server. [Trust boundary](#trust-boundary) · [Reproducible Linux demo](#verify-locally)
+The broker owns the SSH login. Run the agent in an isolated environment where the socket is its only route to the server. [Trust boundary](#trust-boundary) · [Reproducible Linux demo](#verify-locally) · [Vendor support](#support)
 
 ## Install
 
@@ -74,5 +74,9 @@ sh tests/linux-smoke.sh
 ```
 
 The smoke test requires Docker, Python 3, and the local `rust:1.94-alpine` Docker image. Fetch it with `docker pull rust:1.94-alpine` if needed. It creates a temporary Linux SSH server and credentials inside a disposable container, then uses a second container with networking disabled. Its systemctl fixture verifies the allowed invocation and response path without requiring systemd. It exercises real SSH, known and unknown operation denials, expiry, revocation, and the isolation of the caller from the server and credentials.
+
+## Support
+
+Agent SSH is free to self-host. If your team needs paid onboarding, deployment help, or a named vendor for procurement and ongoing support, [contact IMTG](https://imtg.com.au/contact). Mention Agent SSH and tell us what you need.
 
 [MIT licence](LICENSE)
